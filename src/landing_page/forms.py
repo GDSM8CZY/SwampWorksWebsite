@@ -203,11 +203,12 @@ class IdeaForm(forms.ModelForm):
 class MeetingForm(forms.ModelForm):
     class Meta:
         model = ClubMeeting
-        fields = ['title', 'description', 'date', 'time']
+        fields = ['title', 'description', 'date', 'time', 'projects']
         widgets = {
             'description': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Optional details...'}),
             'date': forms.DateInput(attrs={'type': 'date'}),
             'time': forms.TimeInput(attrs={'type': 'time'}),
+            'projects': forms.CheckboxSelectMultiple(),
         }
 
 
