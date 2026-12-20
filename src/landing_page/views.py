@@ -222,7 +222,16 @@ def project_detail(request, project_id):
     can_edit = _can_manage(request, project)
     if not project.is_approved and not can_edit:
         raise Http404
-    return render(request, 'landing_page/project_detail.html', {'project': project, 'can_edit': can_edit})
+    next_meeting = (
+        project.clubmeeting_set.filter(date__gte=date.today())
+        .order_by('date', 'time')
+        .first()
+    )
+    return render(request, 'landing_page/project_detail.html', {
+        'project': project,
+        'can_edit': can_edit,
+        'next_meeting': next_meeting,
+    })
 
 
 def edit_project(request, project_id):
